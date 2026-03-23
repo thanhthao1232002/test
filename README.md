@@ -382,34 +382,6 @@ let jsonData = pm.response.json();
 console.log(jsonData.username);
 ```
 
-### 3.5 Test Script hoàn chỉnh - Ví dụ thực tế
-
-```javascript
-// Kiểm tra thời gian phản hồi
-pm.test("Response time is acceptable (under 3 seconds)", function () {
-    pm.expect(pm.response.responseTime).to.be.below(3000);
-});
-
-// Parse request body và lưu vào collection variables
-const requestBody = JSON.parse(pm.request.body.raw);
-
-pm.collectionVariables.set("entitytypeid", Number(requestBody.entityTypeId));
-pm.collectionVariables.set("entityid", Number(requestBody.entityId));
-pm.collectionVariables.set("companyid", Number(requestBody.companyId));
-pm.collectionVariables.set("channel", requestBody.channel);
-
-// Xử lý mảng listPurposeOfConsent
-const listPurpose = (requestBody.listPurposeOfConsent || [])
-    .map(p => Number(p.purposeId));
-
-// Loại bỏ phần tử trùng lặp
-const uniqueExpected = [...new Set(listPurpose)];
-pm.collectionVariables.set("listpurpose", JSON.stringify(uniqueExpected));
-
-console.log("listpurpose =", pm.collectionVariables.get("listpurpose"));
-```
-
----
 
 ## 4. THỰC THI BẰNG NEWMAN
 
